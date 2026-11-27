@@ -97,14 +97,17 @@ if page == "Overview":
 
     st.markdown("### Daily sessions and registrations")
     d = traffic_daily(traffic)
+    d["Registrations (7-day avg)"] = d["Registrations"].rolling(7, min_periods=1).mean().round(2)
     fig = go.Figure()
     fig.add_trace(go.Bar(x=d.Date, y=d.Sessions, name="Sessions", marker_color=BLUE, opacity=.55))
-    fig.add_trace(go.Scatter(x=d.Date, y=d.Registrations, name="Registrations",
-                             mode="lines", line=dict(color=ORANGE, width=2), yaxis="y2"))
+    fig.add_trace(go.Scatter(x=d.Date, y=d["Registrations (7-day avg)"],
+                             name="Registrations (7-day average)", mode="lines",
+                             line=dict(color=ORANGE, width=2.5), yaxis="y2"))
     fig.update_layout(height=380, margin=dict(l=0, r=0, t=10, b=0),
-                      yaxis=dict(title="Sessions"), yaxis2=dict(title="Registrations",
-                      overlaying="y", side="right", showgrid=False),
-                      legend=dict(orientation="h", y=1.1))
+                      yaxis=dict(title="Sessions", rangemode="tozero"),
+                      yaxis2=dict(title="Registrations per day", overlaying="y", side="right",
+                                  showgrid=False, rangemode="tozero"),
+                      legend=dict(orientation="h", y=1.12))
     st.plotly_chart(fig, width='stretch')
 
     c1, c2 = st.columns(2)
