@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path(__file__).parent / "data"
+_HERE = Path(__file__).parent
+DATA_DIR = _HERE / "data" if (_HERE / "data" / "web_traffic.csv").exists() else _HERE
+
 
 # ---------------------------------------------------------------- loading
 def load_all(data_dir=DATA_DIR):
